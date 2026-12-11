@@ -6,6 +6,7 @@ fraction used to no-op at 0 or reverse direction when negative.
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
 import importlib
 import os
 import sys
@@ -62,20 +63,30 @@ class TestScrollScreenAmount(unittest.TestCase):
         cls.helpers = _load_helpers()
 
     def test_zero_amount_rejected(self):
+        self.helpers.mirror.ensure_window.reset_mock()
         with patch.object(self.helpers.mirror, "scroll_wheel") as sw:
             with self.assertRaises(ValueError) as cm:
                 self.helpers.scroll_screen(amount=0)
             sw.assert_not_called()
+        self.helpers.mirror.ensure_window.assert_not_called()
         msg = str(cm.exception).lower()
         self.assertIn("amount", msg)
         self.assertIn("positive", msg)
 
     def test_negative_amount_rejected(self):
+        self.helpers.mirror.ensure_window.reset_mock()
         with patch.object(self.helpers.mirror, "scroll_wheel") as sw:
             with self.assertRaises(ValueError) as cm:
                 self.helpers.scroll_screen(direction="up", amount=-0.5)
             sw.assert_not_called()
+        self.helpers.mirror.ensure_window.assert_not_called()
         self.assertIn("amount", str(cm.exception).lower())
+
+    def test_bad_direction_rejected_before_window(self):
+        self.helpers.mirror.ensure_window.reset_mock()
+        with self.assertRaises(ValueError):
+            self.helpers.scroll_screen(direction="left")
+        self.helpers.mirror.ensure_window.assert_not_called()
 
     def test_positive_amount_reaches_backend(self):
         boxes = [{"text": "A", "confidence": 0.9, "x": 1, "y": 50, "w": 10, "h": 10}]

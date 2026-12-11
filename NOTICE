@@ -3,7 +3,8 @@ phone-harness (public fork)
 This repository contains:
 
 1. Upstream phone-harness (MIT)
-   Source: https://github.com/ShawnPana/phone-harness
+   Source: https://github.com/phone-harness/phone-harness
+   (moved from https://github.com/ShawnPana/phone-harness; that URL redirects)
    Snapshot: f568cb924a19bd7008e86c6191cf3b615cff4b15
    Copyright (c) 2026 shawn pana
    License text: LICENSE

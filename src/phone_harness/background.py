@@ -185,6 +185,9 @@ def drag(x1, y1, x2, y2, duration=0.35, steps=14):
     # steps<=0 made `i / steps` and `duration / steps` ZeroDivisionError.
     if steps is None or steps <= 0:
         raise ValueError(f"drag steps must be positive, got {steps!r}")
+    # Match mirror.drag: reject a negative duration before the button goes down.
+    if duration is None or duration < 0:
+        raise ValueError(f"drag duration must be non-negative, got {duration!r}")
     pid, win = _ctx()
     _emit(_LMOUSE_DOWN, x1, y1, pid, win)
     time.sleep(0.02)
@@ -210,6 +213,10 @@ def scroll_wheel(dy, x, y, steps=6):
     # distinct from drag(steps=...) which already rejects this.
     if steps is None or steps <= 0:
         raise ValueError(f"scroll_wheel steps must be positive, got {steps!r}")
+    # dy == 0 is a no-op on the classic wheel path. The sign below picks a
+    # flick, so zero used to flick as if dy were positive.
+    if dy == 0:
+        return
     pid, win = _ctx()
     if dy < 0:                                   # reveal content below
         y0, y1 = win["y"] + win["h"] * 0.72, win["y"] + win["h"] * 0.28
@@ -259,15 +266,9 @@ def _key(pid, wid, code, flags=0):
 
 def press(combo):
     """press('return'), press('cmd+1'), press('cmd+3')  -  no focus change."""
+    code, flags = mirror._parse_combo(combo)
     pid, win = _ctx()
-    parts = combo.lower().split("+")
-    key, mods = parts[-1], parts[:-1]
-    if key not in mirror._KEYCODES:
-        raise ValueError(f"unknown key {key!r}")
-    flags = 0
-    for m in mods:
-        flags |= mirror._MODIFIERS[m]
-    _key(pid, win["id"], mirror._KEYCODES[key], flags)
+    _key(pid, win["id"], code, flags)
 
 
 def type_text(text, delay=0.03):

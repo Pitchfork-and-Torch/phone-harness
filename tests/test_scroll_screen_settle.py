@@ -7,6 +7,7 @@ steps guards on drag/scroll_wheel.
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
 import importlib
 import os
 import sys
@@ -63,19 +64,23 @@ class TestScrollScreenSettle(unittest.TestCase):
         cls.helpers = _load_helpers()
 
     def test_zero_settle_rejected(self):
+        self.helpers.mirror.ensure_window.reset_mock()
         with patch.object(self.helpers.mirror, "scroll_wheel") as sw:
             with self.assertRaises(ValueError) as cm:
                 self.helpers.scroll_screen(settle=0)
             sw.assert_not_called()
+        self.helpers.mirror.ensure_window.assert_not_called()
         msg = str(cm.exception).lower()
         self.assertIn("settle", msg)
         self.assertIn("positive", msg)
 
     def test_negative_settle_rejected(self):
+        self.helpers.mirror.ensure_window.reset_mock()
         with patch.object(self.helpers.mirror, "scroll_wheel") as sw:
             with self.assertRaises(ValueError) as cm:
                 self.helpers.scroll_screen(direction="up", settle=-1.0)
             sw.assert_not_called()
+        self.helpers.mirror.ensure_window.assert_not_called()
         self.assertIn("settle", str(cm.exception).lower())
 
     def test_positive_settle_reaches_backend(self):

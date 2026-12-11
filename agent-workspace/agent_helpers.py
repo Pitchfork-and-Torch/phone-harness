@@ -37,6 +37,15 @@ def tap_icon(label, index=0):
     hits = find_text(label)
     if not hits:
         raise RuntimeError(f"no Home-Screen label matching {label!r}")
+    if (
+        not isinstance(index, int)
+        or isinstance(index, bool)
+        or index < 0
+        or index >= len(hits)
+    ):
+        raise RuntimeError(
+            f"tap_icon index {index} out of range for {label!r} "
+            f"({len(hits)} match(es))")
     h = hits[index]
     tap(h["x"], h["y"] - IPHONE12["home_label_offset_pt"])
     return h

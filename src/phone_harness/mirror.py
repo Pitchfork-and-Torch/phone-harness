@@ -159,6 +159,10 @@ def drag(x1, y1, x2, y2, duration=0.35, steps=14):
     # Reject with a clear ValueError, same spirit as swipe/scroll amount checks.
     if steps is None or steps <= 0:
         raise ValueError(f"drag steps must be positive, got {steps!r}")
+    # A negative duration used to press the button, then raise from time.sleep
+    # and leave the click down. Zero is an instant drag and stays allowed.
+    if duration is None or duration < 0:
+        raise ValueError(f"drag duration must be non-negative, got {duration!r}")
     _focus()
     _post_mouse(Quartz.kCGEventMouseMoved, x1, y1)
     time.sleep(0.1)
@@ -208,18 +212,29 @@ _MODIFIERS = {
 }
 
 
-def press(combo):
-    """press('return'), press('cmd+1'), press('cmd+3')."""
-    _focus()
+def _parse_combo(combo):
+    """(keycode, flags) for press(). Validates before any focus or events."""
+    if not isinstance(combo, str):
+        raise ValueError(f"press combo must be a string, got {combo!r}")
     parts = combo.lower().split("+")
     key, mods = parts[-1], parts[:-1]
     if key not in _KEYCODES:
         raise ValueError(f"unknown key {key!r}")
     flags = 0
     for m in mods:
+        if m not in _MODIFIERS:
+            known = ", ".join(sorted(_MODIFIERS))
+            raise ValueError(f"unknown modifier {m!r}; expected one of {known}")
         flags |= _MODIFIERS[m]
+    return _KEYCODES[key], flags
+
+
+def press(combo):
+    """press('return'), press('cmd+1'), press('cmd+3')."""
+    code, flags = _parse_combo(combo)
+    _focus()
     for down in (True, False):
-        ev = Quartz.CGEventCreateKeyboardEvent(None, _KEYCODES[key], down)
+        ev = Quartz.CGEventCreateKeyboardEvent(None, code, down)
         if flags:
             Quartz.CGEventSetFlags(ev, flags)
         Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)

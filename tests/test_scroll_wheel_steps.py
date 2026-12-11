@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import _bootstrap  # noqa: F401
 import importlib
 import sys
 import types
@@ -76,6 +77,7 @@ class TestScrollWheelSteps(unittest.TestCase):
         src = (Path(__file__).resolve().parents[1] / "src/phone_harness/background.py").read_text()
         self.assertIn("scroll_wheel steps must be positive", src)
         self.assertIn("if steps is None or steps <= 0:", src)
+        self.assertIn("if dy == 0:", src)
 
 
 if __name__ == "__main__":
