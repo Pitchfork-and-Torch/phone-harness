@@ -26,7 +26,7 @@ agent and the phone. The agent writes what's missing during execution in
 Paste into Claude Code or Codex:
 
 ```text
-Set up phone-harness for me. Clone https://github.com/ShawnPana/phone-harness
+Set up phone-harness for me. Clone https://github.com/phone-harness/phone-harness
 into ~/.phone-harness (its canonical home) and read `install.md` first to install
 it and connect it to my real iPhone
 through the macOS iPhone Mirroring app  -  install it so `phone-harness` is a
@@ -59,7 +59,7 @@ chain.
 These are the permissions currently known to be required. A fresh machine may
 prompt for more the first time an action runs  -  if `--doctor` passes but taps or
 capture silently do nothing, watch for a macOS permission prompt. See
-[install.md](install.md) for details.
+[install.md](../install.md) for details.
 
 ## Why this works
 
@@ -92,7 +92,7 @@ print([o["text"] for o in ocr()][:10])
 PY
 ```
 
-Day-to-day workflow lives in [SKILL.md](SKILL.md), which [install.md](install.md)
+Day-to-day workflow lives in [SKILL.md](../SKILL.md), which [install.md](../install.md)
 registers as an agent skill (`phone-harness skill` prints the body) so the agent
 reaches for it on its own.
 

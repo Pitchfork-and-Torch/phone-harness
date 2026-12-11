@@ -1,6 +1,6 @@
 # iPhone 12 profile
 
-Target hardware for this private tree. Values are UIKit logical points unless
+Target hardware for this fork. Values are UIKit logical points unless
 noted. The Mac mirroring **window** is not native pixels; compare aspect, not
 absolute size.
 

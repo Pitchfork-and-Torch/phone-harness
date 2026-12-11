@@ -225,7 +225,9 @@ def scroll_screen(direction="up", amount=0.6, settle=2.5, moved_thresh=0.6):
     (overlap > ~0.7), which springs the content and would otherwise read as
     movement and defeat end-detection.
     """
-    w = mirror.ensure_window()
+    # Validate before ensure_window(). A bad amount or settle used to raise
+    # "iPhone Mirroring isn't running" when the phone was not connected,
+    # instead of the argument error. swipe() and scroll() already check first.
     sign = {"up": -1, "down": 1}.get(direction)  # 'up' reveals content below
     if sign is None:
         raise ValueError(f"direction must be 'up' or 'down', got {direction!r}")
@@ -239,6 +241,7 @@ def scroll_screen(direction="up", amount=0.6, settle=2.5, moved_thresh=0.6):
     # Distinct from amount/steps guards on scroll_screen/scroll/drag/wheel.
     if settle is None or settle <= 0:
         raise ValueError(f"scroll_screen settle must be positive, got {settle!r}")
+    w = mirror.ensure_window()
     before = _text_set(_content_texts())
     # Wheel scroll, not drag: a slow touch-drag barely moves an iOS list and
     # bounces back, while wheel events advance it deterministically (proven on

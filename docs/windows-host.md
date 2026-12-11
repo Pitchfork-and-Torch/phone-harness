@@ -4,7 +4,7 @@ This checkout can live on a Windows PC. It cannot **drive** the iPhone there.
 
 ## Why
 
-ShawnPana/phone-harness is a macOS-only transport:
+phone-harness is a macOS-only transport:
 
 - App: iPhone Mirroring (`com.apple.ScreenContinuity`)
 - Eyes: `screencapture` or `CGWindowListCreateImage` + Vision.framework

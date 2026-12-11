@@ -13,6 +13,25 @@ Commands:
 """
 
 
+def skill_path():
+    """Locate SKILL.md for `phone-harness skill`.
+
+    A checkout keeps the file at the repo root (three levels above this
+    module). A wheel install keeps a copy next to this module.
+    """
+    here = Path(__file__).resolve()
+    candidates = [
+        here.parents[2] / "SKILL.md",
+        here.parent / "SKILL.md",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise SystemExit(
+        "SKILL.md was not found. Use a checkout of this repo, or reinstall "
+        "the package so the skill file is included.")
+
+
 def main():
     args = sys.argv[1:]
     if args and args[0] in {"-h", "--help"}:
@@ -22,8 +41,7 @@ def main():
         from .admin import run_doctor
         sys.exit(run_doctor())
     if args and args[0] == "skill":
-        repo_root = Path(__file__).resolve().parent.parent.parent
-        print((repo_root / "SKILL.md").read_text(encoding="utf-8"), end="")
+        print(skill_path().read_text(encoding="utf-8"), end="")
         return
     if args or sys.stdin.isatty():
         sys.exit(USAGE)

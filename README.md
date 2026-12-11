@@ -3,9 +3,13 @@
 Drive a real iPhone through **macOS iPhone Mirroring**.
 Not a Windows HID stack.
 
-Upstream core (MIT): [ShawnPana/phone-harness](https://github.com/ShawnPana/phone-harness)
-at `f568cb924a19bd7008e86c6191cf3b615cff4b15`. Pitchfork-and-Torch additions
-are also MIT (`LICENSE.KNOCK`).
+Project home: https://github.com/Pitchfork-and-Torch/phone-harness
+
+Upstream core (MIT): [phone-harness/phone-harness](https://github.com/phone-harness/phone-harness)
+at `f568cb924a19bd7008e86c6191cf3b615cff4b15` (the older `ShawnPana/phone-harness`
+URL redirects there). Pitchfork-and-Torch additions are also MIT (`LICENSE.KNOCK`).
+
+Requires Python 3.10 or newer. Phone actions run only on macOS.
 
 The transport is the Mac's iPhone Mirroring window: capture + Apple Vision OCR
 for eyes, HID-level events for hands. There is no DOM. The capture is ground
@@ -99,8 +103,22 @@ print([o["text"] for o in ocr()][:20])
 PY
 ```
 
-Day-to-day agent rules: `SKILL.md` (Mac) and `skill/SKILL.md` (Grok). Helpers:
+Day-to-day rules: `SKILL.md` (Mac) and `skill/SKILL.md`. Helpers:
 `src/phone_harness/helpers.py` plus `agent-workspace/agent_helpers.py`.
+
+## Tests
+
+No phone and no Mac frameworks are required. From the checkout:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+On Windows:
+
+```powershell
+py -3 -m unittest discover -s tests -v
+```
 
 ## Safety
 
@@ -114,7 +132,8 @@ Day-to-day agent rules: `SKILL.md` (Mac) and `skill/SKILL.md` (Grok). Helpers:
 ## License
 
 - Upstream core and original docs: MIT, Copyright (c) 2026 shawn pana.
-  Full text in `LICENSE`.
+  Full text in `LICENSE`. Upstream now lives at
+  https://github.com/phone-harness/phone-harness.
 - Pitchfork-and-Torch files (`docs/`, `scripts/`, `skill/`, `AGENTS.md`,
   `LICENSE.KNOCK`, `NOTICE`, Windows launcher, iPhone 12 helpers): MIT.
   See `LICENSE.KNOCK` and `NOTICE`.

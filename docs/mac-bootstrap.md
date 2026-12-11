@@ -9,7 +9,7 @@ The agent installs code, then waits.
 - iPhone 12 on iOS 18 or later
 - Same Apple ID (2FA) on Mac and phone
 - Bluetooth + Wi-Fi, devices in range
-- Python 3.12+ (3.13 is fine)
+- Python 3.10+ (3.12 or 3.13 is fine)
 
 ## Install from this repo
 

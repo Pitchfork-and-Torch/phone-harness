@@ -47,7 +47,7 @@ if (-not $isDarwin) {
 
 $py = Get-Command python3 -ErrorAction SilentlyContinue
 if (-not $py) {
-    Write-Check -Ok $false -Label "python3" -Hint "install Python 3.12+"
+    Write-Check -Ok $false -Label "python3" -Hint "install Python 3.10 or newer"
     Write-Output ""
     Write-Output "fix the FAILs above, then re-run"
     exit 1
